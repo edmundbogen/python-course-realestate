@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python for Real Estate Professionals — Interactive Course | Bogen.ai</title>
+<meta name="description" content="A two-year, eight-module interactive Python course for real estate professionals — with live code running in your browser. By Bogen.ai.">
+<meta property="og:title" content="Python for Real Estate Professionals — Bogen.ai Academy">
+<meta property="og:description" content="From your first line of code to deployed AI products. Eight modules, live Python in the browser, every exercise built on real estate data.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a3e5c; --navy-deep:#122c42; --cyan:#00a8e1; --cyan-dark:#0090c2;
+  --white:#fff; --gray-bg:#f4f4f4; --gray-line:#e8e8e8; --ink:#333;
+  --mono:'JetBrains Mono',monospace; --ok:#1e9e6a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--gray-bg);font-size:16px;line-height:1.7;}
+button{font-family:inherit;cursor:pointer;}
+.app{display:flex;min-height:100vh;}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:320px;flex-shrink:0;background:var(--navy-deep);color:#fff;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.sb-brand{padding:24px 22px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:12px;align-items:center;}
+.eb-mono{width:40px;height:40px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;letter-spacing:.06em;flex-shrink:0;}
+.sb-brand .t{font-size:11px;letter-spacing:.18em;font-weight:600;text-transform:uppercase;line-height:1.7;}
+.sb-brand .t span{display:block;font-weight:400;opacity:.6;letter-spacing:.12em;}
+.sb-progress{padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.sb-progress .lbl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.65;margin-bottom:8px;display:flex;justify-content:space-between;}
+.pbar{height:4px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;}
+.pbar > div{height:100%;background:var(--cyan);width:0%;transition:width .4s;}
+.sb-nav{flex:1;padding:10px 0 30px;}
+.sb-year{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);padding:18px 22px 6px;font-weight:600;}
+.sb-mod{width:100%;text-align:left;background:none;border:none;color:rgba(255,255,255,.85);
+  padding:11px 22px;font-size:13px;font-weight:500;letter-spacing:.03em;display:flex;align-items:center;gap:10px;
+  border-left:3px solid transparent;transition:background .15s;}
+.sb-mod:hover{background:rgba(255,255,255,.06);}
+.sb-mod.active{background:rgba(0,168,225,.14);border-left-color:var(--cyan);color:#fff;}
+.sb-mod .mnum{font-family:var(--mono);font-size:11px;opacity:.55;width:22px;flex-shrink:0;}
+.sb-mod .done-ct{margin-left:auto;font-family:var(--mono);font-size:10.5px;opacity:.5;}
+.sb-mod.complete .done-ct{color:var(--cyan);opacity:1;}
+.sb-home{width:100%;text-align:left;background:none;border:none;color:#fff;padding:14px 22px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border-left:3px solid transparent;}
+.sb-home:hover{background:rgba(255,255,255,.06);}
+.sb-home.active{border-left-color:var(--cyan);background:rgba(0,168,225,.14);}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;}
+.topbar{background:#fff;border-bottom:1px solid var(--gray-line);padding:14px 36px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20;}
+.topbar .crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan-dark);font-weight:600;}
+.topbar .ttl{font-size:14px;font-weight:600;color:var(--navy);}
+.menu-btn{display:none;background:var(--navy);color:#fff;border:none;padding:8px 12px;font-size:11px;letter-spacing:.14em;border-radius:2px;}
+.content{max-width:860px;margin:0 auto;padding:44px 36px 90px;}
+
+/* ---------- DASHBOARD ---------- */
+.hero-card{background:linear-gradient(150deg,var(--navy-deep),var(--navy) 70%,#20507a);color:#fff;padding:52px 48px;margin-bottom:28px;position:relative;overflow:hidden;}
+.hero-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cyan);}
+.hero-card .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.26em;font-weight:600;text-transform:uppercase;margin-bottom:14px;}
+.hero-card h1{font-weight:300;font-size:clamp(26px,3.6vw,40px);letter-spacing:.06em;text-transform:uppercase;line-height:1.25;}
+.hero-card h1 strong{font-weight:600;}
+.hero-card p{margin-top:16px;font-weight:300;color:rgba(255,255,255,.85);max-width:600px;}
+.stat-row{display:flex;gap:36px;margin-top:34px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;}
+.stat-row .s .n{font-size:28px;font-weight:300;color:var(--cyan);}
+.stat-row .s .l{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;}
+.mod-card{background:#fff;padding:26px 26px 22px;border-top:4px solid var(--cyan);display:flex;flex-direction:column;gap:8px;}
+.mod-card .mc-top{display:flex;justify-content:space-between;align-items:baseline;}
+.mod-card .mc-num{font-family:var(--mono);font-size:11px;color:var(--cyan-dark);letter-spacing:.1em;}
+.mod-card .mc-yr{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#999;}
+.mod-card h3{font-size:17px;font-weight:600;color:var(--navy);letter-spacing:.02em;}
+.mod-card p{font-size:13.5px;color:#555;flex:1;}
+.mod-card .mc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.mod-card .mc-prog{font-family:var(--mono);font-size:11px;color:#888;}
+.btn{display:inline-block;background:var(--cyan);color:#fff;border:none;font-size:11px;letter-spacing:.18em;font-weight:600;text-transform:uppercase;padding:11px 22px;border-radius:2px;transition:background .15s;text-decoration:none;}
+.btn:hover{background:var(--cyan-dark);}
+.btn.ghost{background:transparent;border:1px solid var(--cyan);color:var(--cyan-dark);}
+.btn.navy{background:var(--navy);}
+
+/* ---------- LESSON VIEW ---------- */
+.lesson-head{margin-bottom:26px;}
+.lesson-head .lh-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan-dark);font-weight:600;margin-bottom:8px;}
+.lesson-head h2{font-weight:300;font-size:clamp(24px,3vw,34px);letter-spacing:.05em;text-transform:uppercase;color:#000;line-height:1.3;}
+.lesson-body{background:#fff;padding:38px 40px;}
+.lesson-body h3{font-size:18px;font-weight:600;color:var(--navy);margin:28px 0 10px;letter-spacing:.02em;}
+.lesson-body h3:first-child{margin-top:0;}
+.lesson-body p{margin-bottom:14px;max-width:700px;}
+.lesson-body ul{margin:0 0 14px 22px;max-width:700px;}
+.lesson-body li{margin-bottom:6px;}
+.lesson-body code{font-family:var(--mono);font-size:.86em;background:var(--gray-bg);padding:2px 6px;border-radius:2px;color:var(--navy);}
+.callout{border-left:4px solid var(--cyan);background:var(--gray-bg);padding:16px 20px;margin:18px 0;font-size:14.5px;max-width:700px;}
+.callout .tag{font-size:10px;letter-spacing:.22em;font-weight:600;color:var(--navy);text-transform:uppercase;display:block;margin-bottom:4px;}
+pre.codeblock{background:var(--navy-deep);color:#dce8f2;font-family:var(--mono);font-size:13.5px;line-height:1.65;
+  padding:20px 22px;overflow-x:auto;margin:16px 0;border-left:4px solid var(--cyan);white-space:pre;}
+pre.codeblock .cm{color:#7fa3bd;}
+pre.codeblock .st{color:#8fd9a8;}
+pre.codeblock .kw{color:#6cc6ee;}
+
+/* ---------- EXERCISE / RUNNER ---------- */
+.exercise{margin-top:30px;border:1px solid var(--gray-line);}
+.ex-head{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px;}
+.ex-head .tag{font-size:10px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;color:var(--cyan);}
+.ex-head .t{font-size:14px;font-weight:500;}
+.ex-body{padding:20px 22px;background:#fff;}
+.ex-body p{font-size:14.5px;margin-bottom:14px;}
+.editor{width:100%;min-height:200px;font-family:var(--mono);font-size:13.5px;line-height:1.6;
+  background:var(--navy-deep);color:#eaf3fa;border:none;padding:16px 18px;resize:vertical;border-left:4px solid var(--cyan);}
+.editor:focus{outline:2px solid var(--cyan);}
+.ex-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center;}
+.runout{font-family:var(--mono);font-size:13px;background:#0c1f30;color:#9fd7a8;padding:14px 18px;margin-top:12px;white-space:pre-wrap;min-height:20px;display:none;border-left:4px solid var(--ok);}
+.runout.err{color:#ff9d9d;border-left-color:#c0392b;}
+.runout.show{display:block;}
+.pyodide-note{font-size:11.5px;color:#888;font-family:var(--mono);}
+
+/* ---------- LESSON FOOT ---------- */
+.lesson-foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:14px;flex-wrap:wrap;}
+.complete-btn{background:#fff;border:2px solid var(--cyan);color:var(--cyan-dark);font-size:11px;letter-spacing:.18em;font-weight:600;text-transform:uppercase;padding:12px 24px;border-radius:2px;}
+.complete-btn.done{background:var(--ok);border-color:var(--ok);color:#fff;}
+.navbtns{display:flex;gap:10px;}
+
+/* ---------- MODULE OVERVIEW ---------- */
+.lesson-list{background:#fff;}
+.lesson-row{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--gray-line);cursor:pointer;transition:background .12s;}
+.lesson-row:hover{background:var(--gray-bg);}
+.lesson-row .ln{font-family:var(--mono);font-size:12px;color:var(--cyan-dark);width:34px;flex-shrink:0;}
+.lesson-row .lt{font-size:15px;font-weight:500;color:var(--navy);flex:1;}
+.lesson-row .ld{font-size:12px;color:#999;letter-spacing:.06em;text-transform:uppercase;}
+.lesson-row .chk{width:20px;height:20px;border:2px solid var(--gray-line);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;}
+.lesson-row.done .chk{background:var(--ok);border-color:var(--ok);}
+.capstone-band{background:var(--navy);color:#fff;padding:30px 28px;margin-top:22px;position:relative;}
+.capstone-band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cyan);}
+.capstone-band .tag{font-size:10px;letter-spacing:.26em;font-weight:600;color:var(--cyan);text-transform:uppercase;display:block;margin-bottom:8px;}
+.capstone-band h4{font-weight:400;font-size:19px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;}
+.capstone-band p{font-weight:300;font-size:14.5px;color:rgba(255,255,255,.88);}
+
+@media(max-width:920px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;transform:translateX(-100%);transition:transform .25s;width:290px;}
+  .sidebar.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4);}
+  .menu-btn{display:block;}
+  .content{padding:28px 18px 80px;}
+  .lesson-body{padding:26px 20px;}
+  .hero-card{padding:36px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="eb-mono">EB</div>
+      <div class="t">BOGEN.AI ACADEMY<span>Python for Real Estate Pros</span></div>
+    </div>
+    <div class="sb-progress">
+      <div class="lbl"><span>Course Progress</span><span id="progPct">0%</span></div>
+      <div class="pbar"><div id="progBar"></div></div>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn">MENU</button>
+      <span class="crumb" id="crumb">DASHBOARD</span>
+      <span class="ttl" id="topTitle"></span>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<script>
+// ===================== COURSE DATA — YEAR ONE =====================
+const COURSE = [
+{
+  id:"m1", year:1, num:"01", title:"First Principles",
+  blurb:"Set up your environment and learn the atoms of Python — practiced on commissions, prices, and listings.",
+  capstone:{t:"Module Build: Commission Calculator", d:"Combine everything from this module into one script: sale price in, full team commission breakdown out."},
+  lessons:[
+  {
+    id:"m1l1", title:"Your First Lines of Python", dur:"45 min",
+    body:`<h3>Why Python, why now</h3>
+<p>Python is the language of data and AI — the same language behind the tools you already pay for. Everything in this course runs on one idea: <strong>a program is just instructions, read top to bottom.</strong></p>
+<p>The classic first program prints text to the screen. In this course you don't need to install anything yet — every lesson has a live editor below that runs real Python right in your browser.</p>
+<pre class="codeblock"><span class="cm"># Anything after a # is a comment — notes for humans, ignored by Python</span>
+print(<span class="st">"The Edmund Bogen Team"</span>)
+print(<span class="st">"Boca Raton, FL"</span>)</pre>
+<h3>Variables: naming your data</h3>
+<p>A variable is a labeled box. You put a value in it with <code>=</code> and use the name anywhere after.</p>
+<pre class="codeblock">agent = <span class="st">"Edmund"</span>
+sale_price = 2400000
+print(agent)
+print(sale_price)</pre>
+<div class="callout"><span class="tag">Real Estate Translation</span>Think of variables like fields on a listing sheet: <code>address</code>, <code>list_price</code>, <code>dom</code>. Once named, you can compute with them anywhere.</div>`,
+    ex:{prompt:"Create three variables — <code>community</code> (text), <code>list_price</code> (a number), and <code>beds</code> (a number) — then print all three.",
+    starter:`# Your turn: define community, list_price, and beds
+community = "St. Andrews Country Club"
+
+
+# Now print each one
+print(community)
+`}
+  },
+  {
+    id:"m1l2", title:"Numbers & Commission Math", dur:"50 min",
+    body:`<h3>Python is a serious calculator</h3>
+<p>The operators: <code>+</code> <code>-</code> <code>*</code> <code>/</code>, plus <code>**</code> for powers and <code>round()</code> for cleanup. This is enough to model any commission structure.</p>
+<pre class="codeblock">sale_price = 2400000
+commission_rate = 0.05            <span class="cm"># 5% total commission</span>
+gross_commission = sale_price * commission_rate
+
+listing_side = gross_commission / 2   <span class="cm"># 50/50 with co-broke</span>
+agent_split = listing_side * 0.70     <span class="cm"># 70% to agent after brokerage</span>
+
+print(round(agent_split, 2))</pre>
+<h3>Integers vs. floats</h3>
+<p>Whole numbers are <em>integers</em>; decimals are <em>floats</em>. Division always returns a float. Money math tip: compute in full precision, <code>round()</code> only when displaying.</p>
+<div class="callout"><span class="tag">Habit To Build</span>Name intermediate steps. <code>gross_commission</code> then <code>listing_side</code> then <code>agent_split</code> reads like a settlement statement — six months from now, you'll thank yourself.</div>`,
+    ex:{prompt:"A $3,150,000 sale closes at 5.5% total commission, split 50/50 between sides. Your team keeps 80% of the listing side. Compute and print the team's check, rounded to 2 decimals.",
+    starter:`sale_price = 3150000
+total_rate = 0.055
+
+# 1. gross commission
+# 2. listing side (half)
+# 3. team check (80% of listing side)
+# 4. print it, rounded
+
+`}
+  },
+  {
+    id:"m1l3", title:"Strings & f-Strings", dur:"50 min",
+    body:`<h3>Text is data too</h3>
+<p>Strings hold text. The superpower is the <strong>f-string</strong> — drop variables straight into text with <code>{ }</code>. This is how every report, email, and listing description gets assembled.</p>
+<pre class="codeblock">address = <span class="st">"7012 Queenferry Circle"</span>
+beds = 5
+price = 3295000
+
+headline = <span class="st">f"JUST LISTED: {address} — {beds} BD — \${price:,}"</span>
+print(headline)</pre>
+<p>That <code>{price:,}</code> is a <em>format spec</em> — the comma adds thousands separators. A few you'll use constantly:</p>
+<ul>
+<li><code>{price:,.0f}</code> → 3,295,000</li>
+<li><code>{rate:.1%}</code> → 5.5% (formats 0.055 as a percent)</li>
+<li><code>{name.upper()}</code> → string methods work inside the braces</li>
+</ul>
+<h3>String methods</h3>
+<pre class="codeblock">raw = <span class="st">"  edmund BOGEN  "</span>
+print(raw.strip())          <span class="cm"># remove surrounding spaces</span>
+print(raw.strip().title())  <span class="cm"># Edmund Bogen — methods chain</span></pre>
+<div class="callout"><span class="tag">Real Estate Translation</span><code>.strip()</code>, <code>.title()</code>, <code>.lower()</code> are the heart of lead-list cleaning. Messy sign-in sheets become clean CRM imports with exactly these three methods.</div>`,
+    ex:{prompt:"Build a social caption using an f-string: given the variables provided, print exactly one line like <em>UNDER CONTRACT IN SEVEN BRIDGES — $2,150,000 — 14 DAYS ON MARKET</em>. Use a thousands separator and upper-case the community with <code>.upper()</code>.",
+    starter:`community = "Seven Bridges"
+price = 2150000
+dom = 14
+
+# Build and print the caption with an f-string
+
+`}
+  },
+  {
+    id:"m1l4", title:"Lists & Dictionaries", dur:"60 min",
+    body:`<h3>Lists: ordered collections</h3>
+<p>A list holds many values in order — like a column of comps.</p>
+<pre class="codeblock">comps = [2950000, 3100000, 2875000, 3300000]
+print(len(comps))        <span class="cm"># how many</span>
+print(sum(comps))        <span class="cm"># total</span>
+print(sum(comps) / len(comps))  <span class="cm"># average — your first market stat</span>
+print(max(comps), min(comps))</pre>
+<h3>Dictionaries: labeled records</h3>
+<p>A dictionary is a record with named fields — exactly like one row of your CRM.</p>
+<pre class="codeblock">listing = {
+  <span class="st">"address"</span>: <span class="st">"17896 Lake Azure Way"</span>,
+  <span class="st">"price"</span>: 4250000,
+  <span class="st">"beds"</span>: 6,
+  <span class="st">"waterfront"</span>: True
+}
+print(listing[<span class="st">"address"</span>])
+print(<span class="st">f"Listed at \${listing['price']:,}"</span>)</pre>
+<p>And the structure you'll use for the rest of your career: a <strong>list of dictionaries</strong> — many records, each with named fields. Every CSV, every API response, every database query comes back shaped like this.</p>
+<div class="callout"><span class="tag">Checkpoint</span>If you can explain the difference between <code>comps[0]</code> (first item of a list) and <code>listing["price"]</code> (named field of a record), Module 1 has done its job.</div>`,
+    ex:{prompt:"You're given three sold comps as a list of dictionaries. Compute and print the average sold price, formatted with a thousands separator.",
+    starter:`comps = [
+  {"address": "1 Kirkaldy Ln",  "sold": 2150000},
+  {"address": "9 Banchory Ct",  "sold": 2480000},
+  {"address": "4 St Andrews Dr","sold": 2890000},
+]
+
+# Hint: comps[0]["sold"] is the first sold price.
+# Add the three, divide by len(comps), print with f-string.
+
+`}
+  }]
+},
+{
+  id:"m2", year:1, num:"02", title:"Logic & Functions",
+  blurb:"Decisions, repetition, and reusable functions — the mechanics behind every lead-routing rule you've ever wanted.",
+  capstone:{t:"Module Build: Lead Tiering Engine", d:"A function that takes any list of leads and returns them sorted into A/B/C tiers by rules you define."},
+  lessons:[
+  {
+    id:"m2l1", title:"If / Else: Teaching Rules", dur:"50 min",
+    body:`<h3>Code that decides</h3>
+<p>An <code>if</code> statement checks a condition and runs code only when it's true. Note the colon and the indentation — in Python, indentation <em>is</em> the structure.</p>
+<pre class="codeblock">budget = 2500000
+
+<span class="kw">if</span> budget >= 3000000:
+    tier = <span class="st">"A"</span>
+<span class="kw">elif</span> budget >= 1000000:
+    tier = <span class="st">"B"</span>
+<span class="kw">else</span>:
+    tier = <span class="st">"C"</span>
+
+print(<span class="st">f"Lead tier: {tier}"</span>)</pre>
+<h3>Combining conditions</h3>
+<pre class="codeblock">has_email = True
+timeline_months = 3
+
+<span class="kw">if</span> has_email <span class="kw">and</span> timeline_months <= 6:
+    print(<span class="st">"Hot lead — call today"</span>)
+<span class="kw">elif</span> has_email <span class="kw">or</span> timeline_months <= 6:
+    print(<span class="st">"Warm — add to drip"</span>)
+<span class="kw">else</span>:
+    print(<span class="st">"Nurture track"</span>)</pre>
+<div class="callout"><span class="tag">Real Estate Translation</span>Every routing rule you've ever described to an assistant — "if they mention a community AND have a budget, send the showing link" — is an if/elif/else block. You're learning to write the rulebook directly.</div>`,
+    ex:{prompt:"Write tiering rules: budget ≥ $2M AND timeline ≤ 6 months → print \"A — call now\". Budget ≥ $1M → print \"B — weekly drip\". Otherwise → print \"C — monthly newsletter\". Test by changing the variables.",
+    starter:`budget = 1500000
+timeline_months = 4
+
+# Write your if / elif / else rules here
+
+`}
+  },
+  {
+    id:"m2l2", title:"Loops: Repetition Without Tedium", dur:"55 min",
+    body:`<h3>The for loop</h3>
+<p>A loop runs the same code for every item in a list. One rule applied to a thousand leads — that's the whole pitch of automation.</p>
+<pre class="codeblock">leads = [<span class="st">"Anthony"</span>, <span class="st">"Carrie"</span>, <span class="st">"Maria"</span>, <span class="st">"Brad"</span>]
+
+<span class="kw">for</span> name <span class="kw">in</span> leads:
+    print(<span class="st">f"Follow up with {name}"</span>)</pre>
+<h3>Loops + dictionaries + if = a real workflow</h3>
+<pre class="codeblock">leads = [
+  {<span class="st">"name"</span>: <span class="st">"Anthony"</span>, <span class="st">"budget"</span>: 3200000},
+  {<span class="st">"name"</span>: <span class="st">"Dina"</span>,    <span class="st">"budget"</span>: 900000},
+  {<span class="st">"name"</span>: <span class="st">"Sam"</span>,     <span class="st">"budget"</span>: 1800000},
+]
+
+a_list = []
+<span class="kw">for</span> lead <span class="kw">in</span> leads:
+    <span class="kw">if</span> lead[<span class="st">"budget"</span>] >= 2000000:
+        a_list.append(lead[<span class="st">"name"</span>])
+
+print(<span class="st">f"A-tier: {a_list}"</span>)</pre>
+<p><code>.append()</code> adds to a list as you go — the standard pattern: start with an empty list, loop, filter, collect.</p>`,
+    ex:{prompt:"Loop over the leads. Count how many have a budget over $1.5M and collect their names into a list. Print the count and the names.",
+    starter:`leads = [
+  {"name": "Anthony", "budget": 3200000},
+  {"name": "Dina",    "budget": 900000},
+  {"name": "Sam",     "budget": 1800000},
+  {"name": "Karis",   "budget": 1200000},
+  {"name": "Brad",    "budget": 2600000},
+]
+
+qualified = []
+# your loop here
+
+`}
+  },
+  {
+    id:"m2l3", title:"Functions: Name Your Workflows", dur:"55 min",
+    body:`<h3>Write once, use forever</h3>
+<p>A function packages logic under a name. Inputs go in parentheses; <code>return</code> hands the answer back.</p>
+<pre class="codeblock"><span class="kw">def</span> net_to_agent(sale_price, rate=0.05, split=0.70):
+    gross = sale_price * rate
+    side = gross / 2
+    <span class="kw">return</span> round(side * split, 2)
+
+print(net_to_agent(2400000))
+print(net_to_agent(3150000, rate=0.055, split=0.80))</pre>
+<p>Notice <code>rate=0.05</code> — a <em>default value</em>. Call it simply for the common case, override for special deals.</p>
+<h3>Functions calling functions</h3>
+<pre class="codeblock"><span class="kw">def</span> tier(lead):
+    <span class="kw">if</span> lead[<span class="st">"budget"</span>] >= 2000000: <span class="kw">return</span> <span class="st">"A"</span>
+    <span class="kw">if</span> lead[<span class="st">"budget"</span>] >= 1000000: <span class="kw">return</span> <span class="st">"B"</span>
+    <span class="kw">return</span> <span class="st">"C"</span>
+
+<span class="kw">def</span> route(lead):
+    t = tier(lead)
+    <span class="kw">return</span> <span class="st">f"{lead['name']}: tier {t}"</span>
+
+print(route({<span class="st">"name"</span>: <span class="st">"Carrie"</span>, <span class="st">"budget"</span>: 2500000}))</pre>
+<div class="callout"><span class="tag">Habit To Build</span>If you write the same three lines twice, make them a function. Your codebase becomes a library of named business processes: <code>tier()</code>, <code>clean_phone()</code>, <code>weekly_report()</code>.</div>`,
+    ex:{prompt:"Write a function <code>price_per_sqft(price, sqft)</code> that returns the rounded $/SF. Then call it for the three listings and print each result.",
+    starter:`def price_per_sqft(price, sqft):
+    # return the rounded price per square foot
+    pass
+
+listings = [
+  {"address": "200 E Palmetto #712", "price": 1295000, "sqft": 1480},
+  {"address": "7012 Queenferry Cir", "price": 3295000, "sqft": 5200},
+  {"address": "17896 Lake Azure Wy", "price": 4250000, "sqft": 6800},
+]
+
+# loop and print each address with its $/SF
+
+`}
+  },
+  {
+    id:"m2l4", title:"Errors & Defensive Code", dur:"45 min",
+    body:`<h3>Real data is messy</h3>
+<p>Programs crash when reality doesn't match assumptions — a blank budget field, a phone number written as "call me." <code>try / except</code> lets you catch the failure and keep going.</p>
+<pre class="codeblock">raw_budgets = [<span class="st">"2500000"</span>, <span class="st">"1.2M"</span>, <span class="st">""</span>, <span class="st">"900000"</span>]
+
+clean = []
+<span class="kw">for</span> raw <span class="kw">in</span> raw_budgets:
+    <span class="kw">try</span>:
+        clean.append(int(raw))
+    <span class="kw">except</span> ValueError:
+        print(<span class="st">f"Skipping bad value: '{raw}'"</span>)
+
+print(clean)</pre>
+<h3>Reading an error message</h3>
+<p>When Python crashes it prints a <em>traceback</em>. Read it bottom-up: the last line names the error (<code>ValueError</code>, <code>KeyError</code>, <code>TypeError</code>), the line above shows where. Pasting a traceback into Claude with "explain this error" is a legitimate professional workflow — but read the last line yourself first. Nine times out of ten, you'll already know.</p>
+<div class="callout"><span class="tag">Checkpoint</span>Module rule of thumb: any code that touches data you didn't type yourself gets a <code>try/except</code>. That single habit is most of the difference between a script and a tool.</div>`,
+    ex:{prompt:"The phone list has junk in it. Loop through, keep only entries that are 10 digits after removing dashes and spaces (use <code>.replace()</code> and <code>len()</code>), and collect them. Print the clean list and how many were rejected.",
+    starter:`raw_phones = ["561-555-0142", "call me", "5615550199", "561 555 01", "954-555-0007"]
+
+clean = []
+rejected = 0
+for p in raw_phones:
+    digits = p.replace("-", "").replace(" ", "")
+    # check it's all digits and length 10: digits.isdigit() and len(digits) == 10
+
+print(clean)
+print(f"Rejected: {rejected}")
+`}
+  }]
+},
+{
+  id:"m3", year:1, num:"03", title:"Files & Real Data",
+  blurb:"Read and write CSV files, clean messy exports, and handle dates — the lead-list workflow, automated.",
+  capstone:{t:"Module Build: Sign-In Sheet Processor", d:"Raw open-house CSV in, deduplicated CRM-ready import file out — names titled, phones formatted, blanks flagged."},
+  lessons:[
+  {
+    id:"m3l1", title:"CSV: The Lingua Franca", dur:"55 min",
+    body:`<h3>Every system speaks CSV</h3>
+<p>Your CRM exports CSV. Constant Contact imports CSV. The MLS exports CSV. Learn to read and write it, and every tool in your stack can talk to every other tool — with you as the translator.</p>
+<p>Python's <code>csv</code> module turns each row into a dictionary keyed by the header row:</p>
+<pre class="codeblock"><span class="kw">import</span> csv, io
+
+raw = <span class="st">"""name,email,budget
+Anthony Santoro,anthony@example.com,3200000
+Carrie M,carrie@example.com,2500000
+Mike Farr,,1500000"""</span>
+
+reader = csv.DictReader(io.StringIO(raw))
+<span class="kw">for</span> row <span class="kw">in</span> reader:
+    print(row[<span class="st">"name"</span>], <span class="st">"—"</span>, row[<span class="st">"email"</span>] <span class="kw">or</span> <span class="st">"NO EMAIL"</span>)</pre>
+<p>(In the browser we read from a string; on your machine you'll swap <code>io.StringIO(raw)</code> for <code>open("leads.csv")</code> — one line of difference.)</p>
+<div class="callout"><span class="tag">Real Estate Translation</span><code>row["email"] or "NO EMAIL"</code> is your email-less lead split from the FB workflow — the <code>or</code> provides a fallback when the field is blank. One operator, whole nurture-track decision.</div>`,
+    ex:{prompt:"Read the CSV below and print only the leads who have an email address, one per line as <code>Name &lt;email&gt;</code>. Count and print how many were skipped.",
+    starter:`import csv, io
+
+raw = """name,email,source
+Anthony Santoro,anthony@example.com,open house
+Jane Roe,,facebook
+Mike Farr,mike@example.com,referral
+Sam Lee,,facebook"""
+
+reader = csv.DictReader(io.StringIO(raw))
+skipped = 0
+# your loop
+
+`}
+  },
+  {
+    id:"m3l2", title:"Cleaning Messy Exports", dur:"60 min",
+    body:`<h3>The 80% of data work</h3>
+<p>Professionals spend most of their data time cleaning. The good news: it's the same five moves every time.</p>
+<pre class="codeblock"><span class="kw">def</span> clean_name(raw):
+    <span class="kw">return</span> raw.strip().title()
+
+<span class="kw">def</span> clean_phone(raw):
+    digits = <span class="st">""</span>.join(ch <span class="kw">for</span> ch <span class="kw">in</span> raw <span class="kw">if</span> ch.isdigit())
+    <span class="kw">if</span> len(digits) == 11 <span class="kw">and</span> digits.startswith(<span class="st">"1"</span>):
+        digits = digits[1:]
+    <span class="kw">if</span> len(digits) == 10:
+        <span class="kw">return</span> <span class="st">f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"</span>
+    <span class="kw">return</span> <span class="st">None</span>   <span class="cm"># signal: unusable</span>
+
+print(clean_name(<span class="st">"  edmund BOGEN "</span>))
+print(clean_phone(<span class="st">"1 (561) 555-0142"</span>))</pre>
+<h3>Deduplication with sets</h3>
+<pre class="codeblock">emails = [<span class="st">"a@x.com"</span>, <span class="st">"b@x.com"</span>, <span class="st">"A@X.COM"</span>]
+seen = set()
+unique = []
+<span class="kw">for</span> e <span class="kw">in</span> emails:
+    key = e.lower()
+    <span class="kw">if</span> key <span class="kw">not in</span> seen:
+        seen.add(key)
+        unique.append(e)
+print(unique)</pre>
+<p>A <code>set</code> remembers what it has seen with instant lookup — the standard dedupe pattern for any list size.</p>`,
+    ex:{prompt:"Clean this sign-in list: title-case the names, lower-case the emails, and remove duplicate emails (case-insensitive). Print the final clean records.",
+    starter:`signins = [
+  {"name": "anthony SANTORO", "email": "Anthony@Example.com"},
+  {"name": " carrie m ",      "email": "carrie@example.com"},
+  {"name": "Anthony Santoro", "email": "ANTHONY@example.com"},
+]
+
+seen = set()
+clean = []
+# your loop: clean fields, dedupe on email.lower()
+
+`}
+  },
+  {
+    id:"m3l3", title:"Dates, Times & Follow-Ups", dur:"50 min",
+    body:`<h3>Time math</h3>
+<p>"Follow up in 3 days," "listed 47 days ago," "expires end of month" — all date arithmetic, all handled by <code>datetime</code>.</p>
+<pre class="codeblock"><span class="kw">from</span> datetime <span class="kw">import</span> date, timedelta
+
+today = date.today()
+listed = date(2026, 4, 20)
+
+dom = (today - listed).days
+print(<span class="st">f"Days on market: {dom}"</span>)
+
+follow_up = today + timedelta(days=3)
+print(<span class="st">f"Follow up on: {follow_up.strftime('%A, %B %d')}"</span>)</pre>
+<p><code>strftime</code> formats dates for humans: <code>%A</code> weekday, <code>%B</code> month name, <code>%d</code> day, <code>%Y</code> year. And <code>strptime</code> goes the other way — parsing "04/20/2026" from a CSV into a real date object.</p>
+<pre class="codeblock"><span class="kw">from</span> datetime <span class="kw">import</span> datetime
+raw = <span class="st">"04/20/2026"</span>
+parsed = datetime.strptime(raw, <span class="st">"%m/%d/%Y"</span>).date()
+print(parsed)</pre>
+<div class="callout"><span class="tag">Real Estate Translation</span>DOM calculations, expired-listing sweeps, anniversary touches, drip timing — your entire follow-up system is <code>timedelta</code> in a loop.</div>`,
+    ex:{prompt:"For each listing, compute days on market as of today and print <code>address — N DOM</code>. Flag anything over 90 days with <code>⚠ STALE</code>.",
+    starter:`from datetime import date, datetime
+
+listings = [
+  {"address": "7012 Queenferry Cir", "listed": "01/15/2026"},
+  {"address": "200 E Palmetto #712", "listed": "05/02/2026"},
+  {"address": "9 Banchory Ct",       "listed": "11/20/2025"},
+]
+
+today = date.today()
+for lst in listings:
+    listed = datetime.strptime(lst["listed"], "%m/%d/%Y").date()
+    # compute dom, print, flag if > 90
+
+`}
+  },
+  {
+    id:"m3l4", title:"Writing Files & Building Outputs", dur:"55 min",
+    body:`<h3>The other half: output</h3>
+<p>Reading data is half the job; the deliverable is a <em>new file</em> — the cleaned CSV, the report, the import-ready list. Writing CSV mirrors reading it:</p>
+<pre class="codeblock"><span class="kw">import</span> csv, io
+
+leads = [
+  {<span class="st">"name"</span>: <span class="st">"Anthony Santoro"</span>, <span class="st">"tier"</span>: <span class="st">"A"</span>},
+  {<span class="st">"name"</span>: <span class="st">"Mike Farr"</span>,       <span class="st">"tier"</span>: <span class="st">"B"</span>},
+]
+
+out = io.StringIO()
+writer = csv.DictWriter(out, fieldnames=[<span class="st">"name"</span>, <span class="st">"tier"</span>])
+writer.writeheader()
+writer.writerows(leads)
+print(out.getvalue())</pre>
+<p>On your machine, <code>out</code> becomes <code>open("import_ready.csv", "w", newline="")</code> — and the printed text becomes a file Constant Contact will accept on the first try.</p>
+<h3>The full pipeline shape</h3>
+<p>You now have all four stages of every data tool you will ever build:</p>
+<ul>
+<li><strong>Read</strong> — pull rows in from a CSV</li>
+<li><strong>Clean</strong> — strip, title, validate, dedupe</li>
+<li><strong>Transform</strong> — tier, compute, filter with your business rules</li>
+<li><strong>Write</strong> — output a file another system can use</li>
+</ul>
+<div class="callout"><span class="tag">Module Capstone Unlocked</span>You can now build the Sign-In Sheet Processor end-to-end. Read → clean → dedupe → tier → write two CSVs (with-email and no-email tracks). That's the Year One promise delivered early.</div>`,
+    ex:{prompt:"Mini-pipeline: read the raw CSV, keep rows with an email, add a <code>tier</code> field (\"A\" if budget ≥ 2,000,000 else \"B\"), and print the output CSV with columns name, email, tier.",
+    starter:`import csv, io
+
+raw = """name,email,budget
+Anthony Santoro,anthony@example.com,3200000
+Jane Roe,,1800000
+Mike Farr,mike@example.com,1500000"""
+
+reader = csv.DictReader(io.StringIO(raw))
+out_rows = []
+# 1) filter + tier into out_rows
+
+out = io.StringIO()
+writer = csv.DictWriter(out, fieldnames=["name", "email", "tier"])
+writer.writeheader()
+writer.writerows(out_rows)
+print(out.getvalue())
+`}
+  }]
+},
+{
+  id:"m4", year:1, num:"04", title:"The Data Stack: pandas",
+  blurb:"The professional's spreadsheet engine — filter, group, and analyze a year of sales in five lines.",
+  capstone:{t:"Year One Capstone: Sold-Comps Analyzer", d:"Load a community's closed sales, compute $/SF trends by quarter, surface outliers, and print a market summary worth a newsletter story."},
+  lessons:[
+  {
+    id:"m4l1", title:"Meet the DataFrame", dur:"60 min",
+    body:`<h3>Excel power at code speed</h3>
+<p><strong>pandas</strong> is Python's data library. Its core object, the <em>DataFrame</em>, is a spreadsheet in code — rows, named columns, and a few hundred built-in operations.</p>
+<pre class="codeblock"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+sales = pd.DataFrame([
+  {<span class="st">"address"</span>: <span class="st">"1 Kirkaldy Ln"</span>, <span class="st">"sold"</span>: 2150000, <span class="st">"sqft"</span>: 3800},
+  {<span class="st">"address"</span>: <span class="st">"9 Banchory Ct"</span>, <span class="st">"sold"</span>: 2480000, <span class="st">"sqft"</span>: 4100},
+  {<span class="st">"address"</span>: <span class="st">"4 St Andrews Dr"</span>, <span class="st">"sold"</span>: 2890000, <span class="st">"sqft"</span>: 4600},
+])
+
+sales[<span class="st">"ppsf"</span>] = sales[<span class="st">"sold"</span>] / sales[<span class="st">"sqft"</span>]
+print(sales)
+print(<span class="st">f"Average $/SF: {sales['ppsf'].mean():.0f}"</span>)</pre>
+<p>Notice the move: <code>sales["ppsf"] = ...</code> computes a new column for <em>every row at once</em>. No loop. That's the pandas mindset — operate on whole columns.</p>
+<div class="callout"><span class="tag">Note</span>The first pandas exercise may take ~20 seconds to load the library in your browser — it's downloading a real scientific computing stack. After that, instant.</div>`,
+    ex:{prompt:"Build a DataFrame from the listings, add a <code>ppsf</code> column, and print the DataFrame plus the max $/SF in the set.",
+    starter:`import pandas as pd
+
+df = pd.DataFrame([
+  {"address": "7012 Queenferry Cir", "price": 3295000, "sqft": 5200},
+  {"address": "200 E Palmetto #712", "price": 1295000, "sqft": 1480},
+  {"address": "17896 Lake Azure Wy", "price": 4250000, "sqft": 6800},
+])
+
+# add ppsf column, print df, print max ppsf
+
+`,pandas:true}
+  },
+  {
+    id:"m4l2", title:"Filtering & Sorting", dur:"55 min",
+    body:`<h3>Asking questions of data</h3>
+<p>Filtering in pandas reads like the question itself:</p>
+<pre class="codeblock"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+df = pd.DataFrame([
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>, <span class="st">"sold"</span>:2150000, <span class="st">"dom"</span>:14},
+  {<span class="st">"community"</span>:<span class="st">"Seven Bridges"</span>,<span class="st">"sold"</span>:2480000,<span class="st">"dom"</span>:62},
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>, <span class="st">"sold"</span>:3890000, <span class="st">"dom"</span>:8},
+  {<span class="st">"community"</span>:<span class="st">"Polo Club"</span>,  <span class="st">"sold"</span>:1750000, <span class="st">"dom"</span>:95},
+])
+
+fast = df[df[<span class="st">"dom"</span>] < 30]                 <span class="cm"># sold in under 30 days</span>
+st_a = df[df[<span class="st">"community"</span>] == <span class="st">"St Andrews"</span>]
+big  = df[(df[<span class="st">"sold"</span>] > 2000000) & (df[<span class="st">"dom"</span>] < 30)]
+
+print(big.sort_values(<span class="st">"sold"</span>, ascending=False))</pre>
+<p>Two rules: conditions in parentheses, <code>&</code> for AND, <code>|</code> for OR. <code>sort_values</code> orders the result. Combined with <code>.head(10)</code> you can answer "top ten fastest luxury sales this quarter" in one line.</p>`,
+    ex:{prompt:"From the dataset, filter to sales over $2M that closed in under 45 days, sorted by price descending. Print the result and the count.",
+    starter:`import pandas as pd
+
+df = pd.DataFrame([
+  {"community":"St Andrews",   "sold":2150000, "dom":14},
+  {"community":"Seven Bridges","sold":2480000, "dom":62},
+  {"community":"St Andrews",   "sold":3890000, "dom":8},
+  {"community":"Polo Club",    "sold":1750000, "dom":95},
+  {"community":"Stonebridge",  "sold":2950000, "dom":21},
+])
+
+# filter, sort, print
+
+`,pandas:true}
+  },
+  {
+    id:"m4l3", title:"Group-By: Market Stats in One Line", dur:"55 min",
+    body:`<h3>The most valuable verb in analytics</h3>
+<p><code>groupby</code> splits data into buckets and computes per bucket — average $/SF <em>by community</em>, sales count <em>by month</em>, DOM <em>by price band</em>. It is the engine of every market report.</p>
+<pre class="codeblock"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+df = pd.DataFrame([
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>,   <span class="st">"sold"</span>:2150000, <span class="st">"dom"</span>:14},
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>,   <span class="st">"sold"</span>:3890000, <span class="st">"dom"</span>:8},
+  {<span class="st">"community"</span>:<span class="st">"Seven Bridges"</span>,<span class="st">"sold"</span>:2480000, <span class="st">"dom"</span>:62},
+  {<span class="st">"community"</span>:<span class="st">"Seven Bridges"</span>,<span class="st">"sold"</span>:2725000, <span class="st">"dom"</span>:44},
+])
+
+report = df.groupby(<span class="st">"community"</span>).agg(
+    avg_price=(<span class="st">"sold"</span>, <span class="st">"mean"</span>),
+    avg_dom=(<span class="st">"dom"</span>, <span class="st">"mean"</span>),
+    sales=(<span class="st">"sold"</span>, <span class="st">"count"</span>),
+)
+print(report)</pre>
+<p>Read it aloud: "group by community; aggregate average price, average DOM, and count." That printout, formatted, <em>is</em> the stats table in your weekly market email.</p>
+<div class="callout"><span class="tag">Real Estate Translation</span>This single pattern replaces the most tedious hour of your weekly email workflow — the by-community stats table your team currently assembles by hand.</div>`,
+    ex:{prompt:"Group the sales by community and produce avg sold price, total sales count, and average DOM per community. Print the table.",
+    starter:`import pandas as pd
+
+df = pd.DataFrame([
+  {"community":"St Andrews",   "sold":2150000, "dom":14},
+  {"community":"St Andrews",   "sold":3890000, "dom":8},
+  {"community":"Seven Bridges","sold":2480000, "dom":62},
+  {"community":"Seven Bridges","sold":2725000, "dom":44},
+  {"community":"Polo Club",    "sold":1750000, "dom":95},
+  {"community":"Polo Club",    "sold":1425000, "dom":120},
+])
+
+# groupby + agg, print
+
+`,pandas:true}
+  },
+  {
+    id:"m4l4", title:"Year One Capstone Walkthrough", dur:"90 min",
+    body:`<h3>The Sold-Comps Analyzer</h3>
+<p>Time to assemble everything from Year One into one tool. The spec:</p>
+<ul>
+<li><strong>Input:</strong> a CSV of one community's closed sales (address, sold price, sqft, close date, DOM)</li>
+<li><strong>Process:</strong> clean rows, compute $/SF, group by quarter, flag outliers (anything ±25% from the community average — your waterfront/renovation premium signal)</li>
+<li><strong>Output:</strong> a printed market summary plus a clean CSV of flagged properties</li>
+</ul>
+<h3>Architecture — four functions, one pipeline</h3>
+<pre class="codeblock"><span class="kw">def</span> load(raw):        <span class="cm"># csv.DictReader → list of dicts (M3)</span>
+    ...
+<span class="kw">def</span> clean(rows):      <span class="cm"># types, dates, drop bad rows (M2+M3)</span>
+    ...
+<span class="kw">def</span> analyze(df):      <span class="cm"># pandas: ppsf, groupby quarter (M4)</span>
+    ...
+<span class="kw">def</span> report(stats):    <span class="cm"># f-strings → human summary (M1)</span>
+    ...</pre>
+<p>Build it function by function, testing each before moving on — the professional rhythm. When it runs end to end, push it to GitHub. That repo is your proof of Year One.</p>
+<div class="callout"><span class="tag">A Note On AI Help</span>You've earned an upgrade: from here on, use Claude to <em>review</em> your capstone code — "what would break this?" and "how would a senior engineer restructure it?" are the highest-value prompts. But the first draft is still yours.</div>`,
+    ex:{prompt:"Capstone starter: complete the <code>analyze</code> step — add a <code>ppsf</code> column, compute the community average, and add a boolean <code>outlier</code> column for rows ±25% from that average. Print flagged rows.",
+    starter:`import pandas as pd
+
+df = pd.DataFrame([
+  {"address":"1 Kirkaldy Ln",   "sold":2150000, "sqft":3800},
+  {"address":"9 Banchory Ct",   "sold":2480000, "sqft":4100},
+  {"address":"4 St Andrews Dr", "sold":5890000, "sqft":4600},
+  {"address":"22 Muirfield Rd", "sold":2310000, "sqft":4000},
+])
+
+# 1) ppsf column
+# 2) avg = df["ppsf"].mean()
+# 3) df["outlier"] = (df["ppsf"] > avg*1.25) | (df["ppsf"] < avg*0.75)
+# 4) print df[df["outlier"]]
+
+`,pandas:true}
+  }]
+},
+// ===================== COURSE DATA — YEAR TWO =====================
+{
+  id:"m5", year:2, num:"05", title:"APIs & JSON",
+  blurb:"Talk to other systems: request data from services, parse JSON, and enrich your listings automatically.",
+  capstone:{t:"Module Build: Listing Enricher", d:"Addresses in — geocoded, enriched records out, pulled from a public API and merged into your data."},
+  lessons:[
+  {
+    id:"m5l1", title:"JSON: How Systems Talk", dur:"50 min",
+    body:`<h3>The universal data format</h3>
+<p>Every API — county records, geocoders, Claude itself — answers in <strong>JSON</strong>. The good news: JSON is just Python's dictionaries and lists written down as text.</p>
+<pre class="codeblock"><span class="kw">import</span> json
+
+raw = <span class="st">'''{
+  "address": "200 E Palmetto Park Rd",
+  "unit": "712",
+  "assessed_value": 1180000,
+  "owner_occupied": false,
+  "sales_history": [
+    {"date": "2019-03-12", "price": 940000},
+    {"date": "2014-07-02", "price": 715000}
+  ]
+}'''</span>
+
+prop = json.loads(raw)              <span class="cm"># text → Python objects</span>
+print(prop[<span class="st">"assessed_value"</span>])
+print(prop[<span class="st">"sales_history"</span>][0][<span class="st">"price"</span>])  <span class="cm"># drill in</span>
+
+print(json.dumps(prop, indent=2))   <span class="cm"># Python → pretty text</span></pre>
+<p><code>loads</code> parses, <code>dumps</code> serializes. Navigating nested JSON — a dict containing a list containing dicts — is the daily bread of API work, and you already know both structures from Module 1.</p>`,
+    ex:{prompt:"Parse the property JSON and print: the most recent sale price, the appreciation since the prior sale (as a percent), and the owner's city.",
+    starter:`import json
+
+raw = '''{
+  "address": "17896 Lake Azure Way",
+  "owner": {"name": "Smith Family Trust", "city": "Boca Raton"},
+  "sales_history": [
+    {"date": "2023-01-15", "price": 3850000},
+    {"date": "2016-05-20", "price": 2400000}
+  ]
+}'''
+
+prop = json.loads(raw)
+# latest = prop["sales_history"][0]["price"] ...
+
+`}
+  },
+  {
+    id:"m5l2", title:"Calling APIs with requests", dur:"60 min",
+    body:`<h3>The request/response cycle</h3>
+<p>On your machine, the <code>requests</code> library fetches live data in three lines. The pattern is identical for every API on earth:</p>
+<pre class="codeblock"><span class="cm"># On your machine (network calls don't run in this browser sandbox):</span>
+<span class="kw">import</span> requests
+
+resp = requests.get(
+    <span class="st">"https://nominatim.openstreetmap.org/search"</span>,
+    params={<span class="st">"q"</span>: <span class="st">"200 E Palmetto Park Rd, Boca Raton FL"</span>, <span class="st">"format"</span>: <span class="st">"json"</span>},
+    headers={<span class="st">"User-Agent"</span>: <span class="st">"bogen-listing-tool"</span>},
+)
+data = resp.json()
+lat, lon = data[0][<span class="st">"lat"</span>], data[0][<span class="st">"lon"</span>]</pre>
+<p>The anatomy never changes: a <strong>URL</strong>, <strong>params</strong> (the query), <strong>headers</strong> (who you are / your API key), then <code>.json()</code> to parse. Always check <code>resp.status_code == 200</code> before trusting the body.</p>
+<h3>Practicing the parse</h3>
+<p>Since the sandbox can't make network calls, exercises here hand you the response JSON — the parsing skills are identical, and parsing is where the actual work is.</p>
+<div class="callout"><span class="tag">Real Estate Translation</span>Geocoding, flood zone lookups, school ratings, county assessor data, drive times — each is one <code>requests.get()</code> with a different URL. Your enrichment pipeline is a loop over addresses calling three of these.</div>`,
+    ex:{prompt:"You're given a (captured) geocoder response. Extract lat/lon for each result, and print each address with its coordinates rounded to 4 decimal places.",
+    starter:`import json
+
+response_text = '''[
+ {"display_name": "200 E Palmetto Park Rd, Boca Raton", "lat": "26.3503", "lon": "-80.0831"},
+ {"display_name": "7012 Queenferry Cir, Boca Raton",    "lat": "26.4081", "lon": "-80.1602"}
+]'''
+
+results = json.loads(response_text)
+# loop, convert lat/lon to float, print rounded
+
+`}
+  },
+  {
+    id:"m5l3", title:"API Keys, Errors & Rate Limits", dur:"50 min",
+    body:`<h3>The professional layer</h3>
+<p>Three things separate a script that works once from one that runs nightly for a year:</p>
+<ul>
+<li><strong>Keys out of code.</strong> API keys live in environment variables, never in the file: <code>os.environ["MAPS_API_KEY"]</code>. A key pushed to GitHub is a key stolen.</li>
+<li><strong>Expect failure.</strong> APIs time out, return 429 (slow down) or 500 (their problem). Wrap calls in <code>try/except</code>, retry with a pause.</li>
+<li><strong>Respect rate limits.</strong> <code>time.sleep(1)</code> between calls keeps you a good citizen — and unblocked.</li>
+</ul>
+<pre class="codeblock"><span class="kw">import</span> time
+
+<span class="kw">def</span> fetch_with_retry(call, attempts=3):
+    <span class="kw">for</span> i <span class="kw">in</span> range(attempts):
+        <span class="kw">try</span>:
+            <span class="kw">return</span> call()
+        <span class="kw">except</span> Exception <span class="kw">as</span> e:
+            print(<span class="st">f"Attempt {i+1} failed: {e}"</span>)
+            time.sleep(2 ** i)      <span class="cm"># 1s, 2s, 4s — exponential backoff</span>
+    <span class="kw">return</span> <span class="st">None</span></pre>
+<p>That <code>fetch_with_retry</code> wrapper is industry-standard. Write it once, reuse it around every API call you ever make.</p>`,
+    ex:{prompt:"Simulate flaky-API handling: <code>flaky()</code> below fails twice then succeeds. Write a retry loop that calls it up to 4 times inside try/except and prints each attempt's outcome.",
+    starter:`calls = {"n": 0}
+def flaky():
+    calls["n"] += 1
+    if calls["n"] < 3:
+        raise ConnectionError("timeout")
+    return {"status": "ok", "value": 42}
+
+# your retry loop here (no time.sleep needed in the sandbox)
+
+`}
+  },
+  {
+    id:"m5l4", title:"Merging Enrichment Into Your Data", dur:"60 min",
+    body:`<h3>The join: where enrichment pays off</h3>
+<p>Enrichment means combining datasets — your listings plus the API's lookups — matched on a shared key. In pandas, that's <code>merge</code>:</p>
+<pre class="codeblock"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+listings = pd.DataFrame([
+  {<span class="st">"address"</span>:<span class="st">"1 Kirkaldy Ln"</span>,  <span class="st">"price"</span>:2150000},
+  {<span class="st">"address"</span>:<span class="st">"9 Banchory Ct"</span>,  <span class="st">"price"</span>:2480000},
+])
+enrich = pd.DataFrame([
+  {<span class="st">"address"</span>:<span class="st">"1 Kirkaldy Ln"</span>, <span class="st">"flood_zone"</span>:<span class="st">"X"</span>, <span class="st">"year_built"</span>:1998},
+  {<span class="st">"address"</span>:<span class="st">"9 Banchory Ct"</span>, <span class="st">"flood_zone"</span>:<span class="st">"AE"</span>,<span class="st">"year_built"</span>:2004},
+])
+
+full = listings.merge(enrich, on=<span class="st">"address"</span>, how=<span class="st">"left"</span>)
+print(full)</pre>
+<p><code>how="left"</code> keeps every listing even if enrichment is missing — you flag gaps instead of silently dropping properties. This one verb is how the Listing Enricher capstone assembles its output.</p>
+<div class="callout"><span class="tag">Module Capstone Unlocked</span>You now have the full enricher: loop addresses → API call with retry → collect JSON into a DataFrame → merge into listings → write CSV. Five lessons, one sellable tool.</div>`,
+    ex:{prompt:"Merge the listings with the enrichment data on address (left join). Print the merged table, then print only rows where flood_zone is \"AE\" — your insurance-conversation list.",
+    starter:`import pandas as pd
+
+listings = pd.DataFrame([
+  {"address":"1 Kirkaldy Ln",  "price":2150000},
+  {"address":"9 Banchory Ct",  "price":2480000},
+  {"address":"4 St Andrews Dr","price":2890000},
+])
+enrich = pd.DataFrame([
+  {"address":"1 Kirkaldy Ln", "flood_zone":"X"},
+  {"address":"9 Banchory Ct", "flood_zone":"AE"},
+])
+
+# merge + filter
+
+`,pandas:true}
+  }]
+},
+{
+  id:"m6", year:2, num:"06", title:"Branded Reporting",
+  blurb:"Turn analysis into deliverables — branded HTML reports generated by code, in navy and cyan, ready to send.",
+  capstone:{t:"Module Build: Market Report Generator", d:"One function call turns a community's stats into a branded HTML market report — the Monday email, automated."},
+  lessons:[
+  {
+    id:"m6l1", title:"Building HTML with Python", dur:"55 min",
+    body:`<h3>Reports are just strings</h3>
+<p>An HTML report is a text file your code assembles. You already know the tool: f-strings.</p>
+<pre class="codeblock">community = <span class="st">"St Andrews Country Club"</span>
+avg_price = 2840000
+sales = 12
+
+html = <span class="st">f"""
+&lt;div style="font-family:Montserrat,sans-serif"&gt;
+  &lt;h1 style="color:#1a3e5c"&gt;{community.upper()}&lt;/h1&gt;
+  &lt;p&gt;Quarterly sales: &lt;strong&gt;{sales}&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;Average price: &lt;strong style="color:#00a8e1"&gt;\${avg_price:,}&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;"""</span>
+print(html)</pre>
+<p>Save that string with a <code>.html</code> extension and it opens in any browser, attaches to any email. Notice the brand hexes living in the code — your style guide becomes constants: <code>NAVY = "#1a3e5c"</code>, <code>CYAN = "#00a8e1"</code>.</p>`,
+    ex:{prompt:"Generate an HTML snippet for the listing below: navy header with the address, a line for beds/baths, and the price in cyan with thousands separators. Print the HTML.",
+    starter:`NAVY = "#1a3e5c"
+CYAN = "#00a8e1"
+
+listing = {"address": "7012 Queenferry Cir", "beds": 5, "baths": 6.5, "price": 3295000}
+
+# build with an f-string and print
+
+`}
+  },
+  {
+    id:"m6l2", title:"Templates: Separate Design From Data", dur:"55 min",
+    body:`<h3>The template pattern</h3>
+<p>Hard-coding HTML inside logic gets messy fast. The professional pattern: a <em>template</em> with placeholders, filled by data. Python's <code>string.Template</code> shows the idea; on your machine you'll graduate to <strong>Jinja2</strong>, the industry standard.</p>
+<pre class="codeblock"><span class="kw">from</span> string <span class="kw">import</span> Template
+
+card = Template(<span class="st">"""
+&lt;div class="listing-card"&gt;
+  &lt;h3&gt;$address&lt;/h3&gt;
+  &lt;p&gt;$beds BD | $baths BA | $$$price&lt;/p&gt;
+&lt;/div&gt;"""</span>)
+
+listings = [
+  {<span class="st">"address"</span>:<span class="st">"1 Kirkaldy Ln"</span>, <span class="st">"beds"</span>:5, <span class="st">"baths"</span>:6, <span class="st">"price"</span>:<span class="st">"2,150,000"</span>},
+  {<span class="st">"address"</span>:<span class="st">"9 Banchory Ct"</span>, <span class="st">"beds"</span>:6, <span class="st">"baths"</span>:7, <span class="st">"price"</span>:<span class="st">"2,480,000"</span>},
+]
+
+page = <span class="st">""</span>.join(card.substitute(l) <span class="kw">for</span> l <span class="kw">in</span> listings)
+print(page)</pre>
+<p>One template, any number of listings. Change the design once, every report updates. This is exactly how your weekly-email system's community pages are generated.</p>`,
+    ex:{prompt:"Create a template for a market stat row (<code>$community — $sales sales — avg $$$avg</code> inside a &lt;li&gt;), then render all three communities into one &lt;ul&gt; and print it.",
+    starter:`from string import Template
+
+row = Template("<li>$community — $sales sales — avg $$$avg</li>")
+
+stats = [
+  {"community": "St Andrews",    "sales": 12, "avg": "2,840,000"},
+  {"community": "Seven Bridges", "sales": 9,  "avg": "2,610,000"},
+  {"community": "Polo Club",     "sales": 15, "avg": "1,590,000"},
+]
+
+# render and wrap in <ul> ... </ul>
+
+`}
+  },
+  {
+    id:"m6l3", title:"From DataFrame to Report", dur:"60 min",
+    body:`<h3>Closing the loop</h3>
+<p>Connect Module 4 to Module 6: pandas computes the stats, templates render them. pandas even ships a shortcut — <code>.to_html()</code> turns any DataFrame into an HTML table:</p>
+<pre class="codeblock"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+df = pd.DataFrame([
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>,   <span class="st">"sold"</span>:2150000, <span class="st">"dom"</span>:14},
+  {<span class="st">"community"</span>:<span class="st">"St Andrews"</span>,   <span class="st">"sold"</span>:3890000, <span class="st">"dom"</span>:8},
+  {<span class="st">"community"</span>:<span class="st">"Seven Bridges"</span>,<span class="st">"sold"</span>:2480000, <span class="st">"dom"</span>:62},
+])
+
+stats = df.groupby(<span class="st">"community"</span>).agg(
+    sales=(<span class="st">"sold"</span>,<span class="st">"count"</span>), avg_price=(<span class="st">"sold"</span>,<span class="st">"mean"</span>), avg_dom=(<span class="st">"dom"</span>,<span class="st">"mean"</span>))
+
+table_html = stats.to_html(float_format=<span class="kw">lambda</span> x: <span class="st">f"{x:,.0f}"</span>)
+report = <span class="st">f"&lt;h2 style='color:#1a3e5c'&gt;WEEKLY MARKET PULSE&lt;/h2&gt;{table_html}"</span>
+print(report[:300], <span class="st">"..."</span>)</pre>
+<p>Analysis → stats → branded HTML, fully automatic. Add a header, a footer with your contact block, and a timestamp — you have the deliverable.</p>
+<div class="callout"><span class="tag">Real Estate Translation</span>This is the precise architecture of your weekly market intelligence package — the thing your team currently assembles each Monday is a <code>groupby</code> plus a template.</div>`,
+    ex:{prompt:"Compute by-community stats with groupby, render with <code>.to_html()</code>, wrap in a branded &lt;h2&gt; header, and print the first 400 characters of the report.",
+    starter:`import pandas as pd
+
+df = pd.DataFrame([
+  {"community":"St Andrews",   "sold":2150000, "dom":14},
+  {"community":"Seven Bridges","sold":2480000, "dom":62},
+  {"community":"St Andrews",   "sold":3890000, "dom":8},
+  {"community":"Polo Club",    "sold":1750000, "dom":95},
+])
+
+# groupby → to_html → wrap → print(report[:400])
+
+`,pandas:true}
+  },
+  {
+    id:"m6l4", title:"Scheduling: Reports That Send Themselves", dur:"50 min",
+    body:`<h3>The last mile of automation</h3>
+<p>A report no one has to remember to run is a system. Two pieces, both on your machine rather than in this sandbox:</p>
+<p><strong>1. Sending email from Python</strong> — the standard library does it directly:</p>
+<pre class="codeblock"><span class="cm"># On your machine:</span>
+<span class="kw">import</span> smtplib
+<span class="kw">from</span> email.mime.text <span class="kw">import</span> MIMEText
+
+msg = MIMEText(report_html, <span class="st">"html"</span>)
+msg[<span class="st">"Subject"</span>] = <span class="st">"Weekly Market Pulse — St Andrews"</span>
+msg[<span class="st">"From"</span>] = <span class="st">"edmund@bogenhomes.com"</span>
+msg[<span class="st">"To"</span>] = <span class="st">"list@..."</span>
+<span class="cm"># then smtplib.SMTP_SSL(...).send_message(msg)</span></pre>
+<p><strong>2. Scheduling</strong> — tell the computer when to run the script:</p>
+<ul>
+<li><strong>Mac/Linux:</strong> <code>cron</code> — one line like <code>0 7 * * 1 python report.py</code> = every Monday, 7:00 AM</li>
+<li><strong>Windows:</strong> Task Scheduler, same idea with a GUI</li>
+<li><strong>Cloud (later):</strong> GitHub Actions runs it even when your laptop is closed</li>
+</ul>
+<div class="callout"><span class="tag">Year Two, Halfway</span>Stop and notice the stack you own: ingest (M5) → analyze (M4) → render (M6) → schedule (M6). That's a market intelligence pipeline. Everything left in this course is AI and shipping.</div>`,
+    ex:{prompt:"Dry-run the scheduler logic: write a function <code>should_run(weekday, hour)</code> that returns True only for Monday (weekday 0) at 7. Test it against the four sample times and print each decision.",
+    starter:`def should_run(weekday, hour):
+    # return True only for Monday 7am
+    pass
+
+tests = [(0, 7), (0, 9), (2, 7), (6, 7)]
+for wd, hr in tests:
+    print(f"weekday={wd} hour={hr} → run: {should_run(wd, hr)}")
+`}
+  }]
+},
+{
+  id:"m7", year:2, num:"07", title:"AI Engineering",
+  blurb:"Call Claude from code: structured outputs, prompt chaining, and the listing-description engine.",
+  capstone:{t:"Module Build: Listing Description Engine", d:"Property facts in, three on-brand description variants out — luxury, lifestyle, and investor angles."},
+  lessons:[
+  {
+    id:"m7l1", title:"Your First API Call to Claude", dur:"60 min",
+    body:`<h3>The model is just another API</h3>
+<p>After Module 5, this will look familiar — Claude is a URL you POST JSON to:</p>
+<pre class="codeblock"><span class="cm"># On your machine: pip install anthropic</span>
+<span class="kw">import</span> anthropic
+
+client = anthropic.Anthropic()   <span class="cm"># key from env var ANTHROPIC_API_KEY</span>
+
+resp = client.messages.create(
+    model=<span class="st">"claude-sonnet-4-5"</span>,
+    max_tokens=400,
+    system=<span class="st">"You are a luxury real estate copywriter for a Boca Raton team. Professional, warm, never hyperbolic."</span>,
+    messages=[{<span class="st">"role"</span>:<span class="st">"user"</span>,
+               <span class="st">"content"</span>:<span class="st">"Write a 2-sentence teaser for a 5BR lakefront estate in St Andrews Country Club."</span>}],
+)
+print(resp.content[0].text)</pre>
+<p>Three levers matter most:</p>
+<ul>
+<li><strong>system</strong> — the standing instructions: voice, role, rules. Your brand guidelines live here.</li>
+<li><strong>messages</strong> — the conversation, as a list of dicts (a shape you've used since Module 1).</li>
+<li><strong>max_tokens</strong> — the cost/length ceiling. Tokens are money; set ceilings deliberately.</li>
+</ul>
+<div class="callout"><span class="tag">Mindset Shift</span>In Years One and Two you wrote logic. Here you write <em>specifications</em> and the model fills in the execution. Precision of language becomes precision of output — prompting is requirements-writing.</div>`,
+    ex:{prompt:"Practice the request shape (offline): build the params dictionary for a Claude call — model, max_tokens, a system prompt embedding two brand rules, and a user message asking for a Polo Club listing teaser. Print it with <code>json.dumps(params, indent=2)</code>.",
+    starter:`import json
+
+params = {
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 400,
+    # add "system" and "messages"
+}
+
+print(json.dumps(params, indent=2))
+`}
+  },
+  {
+    id:"m7l2", title:"Structured Outputs: JSON In, JSON Out", dur:"60 min",
+    body:`<h3>Make the model a component</h3>
+<p>Free text is for humans; <em>pipelines need structure</em>. Instruct the model to answer in pure JSON, then parse it like any API response:</p>
+<pre class="codeblock">system = <span class="st">"""Extract listing facts. Respond ONLY with JSON, no preamble:
+{"beds": int, "baths": float, "waterfront": bool, "features": [str]}"""</span>
+
+<span class="cm"># Model's reply (captured) — in production this comes from the API:</span>
+reply = <span class="st">'{"beds": 5, "baths": 6.5, "waterfront": true, "features": ["wine cellar", "summer kitchen", "private dock"]}'</span>
+
+<span class="kw">import</span> json
+facts = json.loads(reply)
+print(facts[<span class="st">"features"</span>])
+<span class="kw">if</span> facts[<span class="st">"waterfront"</span>]:
+    print(<span class="st">"→ apply waterfront premium in CMA"</span>)</pre>
+<p>Now model output drives <em>logic</em> — tiering, pricing rules, routing. Always wrap the <code>json.loads</code> in <code>try/except</code>: when the model adds stray text, strip it or re-ask. (Defensive code from Module 2, paying off again.)</p>`,
+    ex:{prompt:"You got back the model reply below — but it's wrapped in markdown fences. Strip the fences, parse the JSON, and print the lead's tier plus a follow-up line using the parsed fields.",
+    starter:`reply = '''\`\`\`json
+{"name": "Carrie M", "intent": "sell", "timeline_months": 4, "tier": "A"}
+\`\`\`'''
+
+clean = reply.replace("\`\`\`json", "").replace("\`\`\`", "").strip()
+# parse and print
+
+`}
+  },
+  {
+    id:"m7l3", title:"Prompt Chaining: Multi-Step AI Workflows", dur:"60 min",
+    body:`<h3>Small steps beat giant prompts</h3>
+<p>Complex jobs work better as a <em>chain</em>: each model call does one thing, and your code carries results forward. The listing engine, as a chain:</p>
+<pre class="codeblock"><span class="kw">def</span> extract_facts(raw_notes):   <span class="cm"># call 1: messy notes → JSON facts</span>
+    ...
+<span class="kw">def</span> draft(facts, angle):        <span class="cm"># call 2: facts + angle → description</span>
+    ...
+<span class="kw">def</span> brand_check(text):          <span class="cm"># call 3: critique against brand rules</span>
+    ...
+
+facts = extract_facts(notes)
+<span class="kw">for</span> angle <span class="kw">in</span> [<span class="st">"luxury"</span>, <span class="st">"lifestyle"</span>, <span class="st">"investor"</span>]:
+    text = draft(facts, angle)
+    print(brand_check(text))</pre>
+<p>Why chains win: each step is testable alone, failures are visible at the exact stage they occur, and cheap models can handle simple steps while strong models handle judgment — the same way you'd delegate across a team.</p>
+<div class="callout"><span class="tag">Real Estate Translation</span>Extract → draft → review is also your CMA narrative flow, your newsletter flow, and your mastermind content engine. Learn the shape once; reuse it everywhere.</div>`,
+    ex:{prompt:"Build a chain skeleton with stub functions: <code>extract(notes)</code> returns a facts dict, <code>draft(facts, angle)</code> returns an f-string using the facts, and the loop produces all three angles. Print each variant.",
+    starter:`def extract(notes):
+    # pretend-model: return a dict with beds, view, community
+    return {"beds": 5, "view": "lake", "community": "St Andrews"}
+
+def draft(facts, angle):
+    # return a one-line description using facts + angle
+    return f"[{angle.upper()}] ..."
+
+notes = "5br lakefront st andrews, renovated 2023"
+facts = extract(notes)
+for angle in ["luxury", "lifestyle", "investor"]:
+    print(draft(facts, angle))
+`}
+  },
+  {
+    id:"m7l4", title:"Cost, Caching & Model Choice", dur:"50 min",
+    body:`<h3>Engineering the bill</h3>
+<p>API pricing is per <em>token</em> (~¾ of a word), input and output priced separately. Three habits keep AI tools profitable:</p>
+<ul>
+<li><strong>Right-size the model.</strong> Extraction and classification → a fast, cheap model (Haiku-class). Client-facing prose and judgment → a frontier model. A chain lets you mix per step.</li>
+<li><strong>Cap output.</strong> <code>max_tokens</code> is a hard budget — a classifier needs 10 tokens, not 1,000.</li>
+<li><strong>Cache repeated context.</strong> Your brand guidelines ride along on every call; prompt caching makes those repeated input tokens up to 90% cheaper.</li>
+</ul>
+<pre class="codeblock"><span class="kw">def</span> estimate_cost(in_tok, out_tok, in_rate, out_rate):
+    <span class="cm"># rates are $ per million tokens</span>
+    <span class="kw">return</span> (in_tok/1e6)*in_rate + (out_tok/1e6)*out_rate
+
+<span class="cm"># 500 descriptions/mo: ~2k in, ~400 out each, on a $3/$15 model</span>
+monthly = 500 * estimate_cost(2000, 400, 3, 15)
+print(<span class="st">f"~\${monthly:.2f}/month"</span>)</pre>
+<p>Run that math before pitching any AI service — knowing a deliverable's unit cost to the penny is a consulting superpower most agencies don't have.</p>
+<div class="callout"><span class="tag">Bogen.ai Angle</span>This lesson is literally your pricing model. Cost-per-deliverable plus margin equals your client quote, defended with arithmetic.</div>`,
+    ex:{prompt:"Price a client proposal: 1,200 lead-qualification calls/month (800 tokens in, 50 out) on a $1/$5 model, plus 80 listing descriptions (2,500 in, 600 out) on a $10/$50 model. Print each line item and the monthly total.",
+    starter:`def estimate_cost(in_tok, out_tok, in_rate, out_rate):
+    return (in_tok/1e6)*in_rate + (out_tok/1e6)*out_rate
+
+# line 1: qualifications
+# line 2: descriptions
+# total
+
+`}
+  }]
+},
+{
+  id:"m8", year:2, num:"08", title:"Agents & Shipping",
+  blurb:"Agents that use your tools, knowledge bases, and deployment — the consulting stack, complete.",
+  capstone:{t:"Final Capstone: A Production AI Product", d:"One deployed, client-ready system: the AI Lead Engine, the Community Intelligence Platform, or the white-label Consulting Stack."},
+  lessons:[
+  {
+    id:"m8l1", title:"Tool Use: AI That Calls Your Functions", dur:"65 min",
+    body:`<h3>From answering to acting</h3>
+<p>An <strong>agent</strong> is a model that can request actions — "run <code>get_comps('St Andrews')</code> for me" — receive the result, and continue. You define the tools; every tool is a Python function you wrote in Years One and Two.</p>
+<pre class="codeblock"><span class="cm"># The tool schema you send to Claude:</span>
+tools = [{
+  <span class="st">"name"</span>: <span class="st">"get_comps"</span>,
+  <span class="st">"description"</span>: <span class="st">"Recent sold comps for a community"</span>,
+  <span class="st">"input_schema"</span>: {<span class="st">"type"</span>:<span class="st">"object"</span>,
+    <span class="st">"properties"</span>: {<span class="st">"community"</span>: {<span class="st">"type"</span>:<span class="st">"string"</span>}},
+    <span class="st">"required"</span>: [<span class="st">"community"</span>]}
+}]
+
+<span class="cm"># The loop: model asks → your code runs it → result goes back → repeat</span>
+<span class="kw">while</span> response.stop_reason == <span class="st">"tool_use"</span>:
+    result = run_tool(response)       <span class="cm"># your function executes</span>
+    response = send_back(result)      <span class="cm"># model continues with the data</span></pre>
+<p>That while-loop is the entire secret of agents. Claude Code, your AI receptionist, the daily briefs — all are this loop with different tool lists.</p>`,
+    ex:{prompt:"Simulate the agent loop: the \"model\" emits the tool requests below. Dispatch each to the right function, collect results, and print the transcript of calls and outputs.",
+    starter:`def get_comps(community):
+    data = {"St Andrews": 2840000, "Polo Club": 1590000}
+    return f"avg sold: \${data.get(community, 0):,}"
+
+def get_dom(community):
+    data = {"St Andrews": 18, "Polo Club": 74}
+    return f"avg DOM: {data.get(community, '?')}"
+
+requests_from_model = [
+    {"tool": "get_comps", "args": {"community": "St Andrews"}},
+    {"tool": "get_dom",   "args": {"community": "St Andrews"}},
+]
+
+tools = {"get_comps": get_comps, "get_dom": get_dom}
+# loop: look up the function in tools, call with **args, print
+
+`}
+  },
+  {
+    id:"m8l2", title:"Knowledge Bases & Retrieval", dur:"60 min",
+    body:`<h3>Giving the agent your knowledge</h3>
+<p>Models don't know your communities, your HOA fees, or your membership structures. <strong>Retrieval</strong> (RAG) fixes that: store your documents in searchable chunks; before answering, fetch the relevant ones and put them in the prompt.</p>
+<pre class="codeblock">kb = [
+  {<span class="st">"topic"</span>:<span class="st">"st andrews membership"</span>, <span class="st">"text"</span>:<span class="st">"Equity golf membership required; initiation ..."</span>},
+  {<span class="st">"topic"</span>:<span class="st">"seven bridges hoa"</span>,     <span class="st">"text"</span>:<span class="st">"HOA includes lawn care, cable, club dining minimum ..."</span>},
+  {<span class="st">"topic"</span>:<span class="st">"polo club tennis"</span>,      <span class="st">"text"</span>:<span class="st">"30+ har-tru courts, full racquets program ..."</span>},
+]
+
+<span class="kw">def</span> retrieve(question, kb):
+    q = set(question.lower().split())
+    scored = [(len(q & set(d[<span class="st">"topic"</span>].split())), d) <span class="kw">for</span> d <span class="kw">in</span> kb]
+    scored.sort(reverse=True, key=<span class="kw">lambda</span> x: x[0])
+    <span class="kw">return</span> scored[0][1]
+
+best = retrieve(<span class="st">"what does membership cost at st andrews?"</span>, kb)
+print(best[<span class="st">"text"</span>])</pre>
+<p>Production systems swap word-overlap for <em>embeddings</em> (meaning-based vectors), but the architecture is identical: <strong>question → search → stuff context → answer</strong>. Your AI receptionist's knowledge base is exactly this with better search.</p>`,
+    ex:{prompt:"Extend the retriever: return the top 2 matches instead of 1, and print both topics with their overlap scores for the question \"tell me about tennis at polo club\".",
+    starter:`kb = [
+  {"topic":"st andrews membership", "text":"Equity golf membership required..."},
+  {"topic":"seven bridges hoa",     "text":"HOA includes lawn care..."},
+  {"topic":"polo club tennis",      "text":"30+ har-tru courts..."},
+  {"topic":"polo club dining",      "text":"Multiple restaurants, dining minimum..."},
+]
+
+question = "tell me about tennis at polo club"
+# score all, sort, take top 2, print topics + scores
+
+`}
+  },
+  {
+    id:"m8l3", title:"Shipping: From Script to URL", dur:"65 min",
+    body:`<h3>Software clients can touch</h3>
+<p>A web app is a Python function reachable by URL. <strong>FastAPI</strong> makes the wiring nearly invisible:</p>
+<pre class="codeblock"><span class="cm"># app.py — on your machine: pip install fastapi uvicorn</span>
+<span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
+app = FastAPI()
+
+@app.get(<span class="st">"/comps/{community}"</span>)
+<span class="kw">def</span> comps(community: str):
+    <span class="kw">return</span> {<span class="st">"community"</span>: community, <span class="st">"avg_sold"</span>: get_avg(community)}
+
+<span class="cm"># run: uvicorn app:app  →  http://localhost:8000/comps/st-andrews</span></pre>
+<p>That decorator line — <code>@app.get(...)</code> — maps a URL to your function. Deployment is pushing this to a host (Vercel, Railway, a $5 VPS) so the URL works for everyone. The checklist:</p>
+<ul>
+<li>Code on GitHub (Year One habit, paying off)</li>
+<li>Secrets in the host's environment settings, never in the repo</li>
+<li>A health-check route so monitoring can ping it</li>
+<li>Logs you can read when a client says "it's broken"</li>
+</ul>
+<div class="callout"><span class="tag">Real Estate Translation</span>Your GitHub Pages travel agent was static files. This is the upgrade: live tools with logic, databases, and AI behind them — the difference between a lead magnet and a product.</div>`,
+    ex:{prompt:"Practice route logic offline: write a function <code>handle(path)</code> that routes \"/comps/st-andrews\" → comps logic, \"/health\" → {\"status\":\"ok\"}, anything else → a 404 dict. Test all three and print results.",
+    starter:`def handle(path):
+    # parse the path, route to the right response dict
+    pass
+
+for p in ["/comps/st-andrews", "/health", "/nope"]:
+    print(p, "→", handle(p))
+`}
+  },
+  {
+    id:"m8l4", title:"Final Capstone: The Production Build", dur:"3–4 weeks",
+    body:`<h3>Everything, assembled</h3>
+<p>Choose one system and take it to <em>deployed and documented</em>:</p>
+<ul>
+<li><strong>Option A — The AI Lead Engine.</strong> Intake (M3) → enrichment (M5) → AI qualification with structured outputs (M7) → tiered nurture (M2) → weekly report (M6), behind a FastAPI endpoint (M8).</li>
+<li><strong>Option B — The Community Intelligence Platform.</strong> Scheduled data pulls (M5/M6) → pandas analysis (M4) → AI-written market narrative (M7) → branded pages per community, on a real URL.</li>
+<li><strong>Option C — The Consulting Stack.</strong> Your strongest tool, refactored for multi-client config: one codebase, a settings file per brokerage, deploy in an afternoon.</li>
+</ul>
+<h3>Definition of done</h3>
+<ul>
+<li>Live URL a stranger can use without you on the phone</li>
+<li>README that lets future-you redeploy from scratch in 30 minutes</li>
+<li>Cost sheet: exact per-unit AI spend (M7L4 math)</li>
+<li>One real user who isn't you — a team member or a pilot client</li>
+</ul>
+<div class="callout"><span class="tag">Graduation Standard</span>You can scope, build, deploy, and maintain an AI-powered tool for a paying client — and explain every layer of it in plain English. That sentence is the whole course.</div>`,
+    ex:{prompt:"Write your capstone spec as code — fill in the dictionary honestly and print it. (Yes, this counts: a written spec is the highest-leverage artifact in software.)",
+    starter:`spec = {
+    "option": "",            # A, B, or C
+    "one_sentence_pitch": "",
+    "users": [],             # who touches it
+    "tools_reused": [],      # which module builds feed in
+    "definition_of_done": [],
+    "first_real_user": "",
+}
+
+import json
+print(json.dumps(spec, indent=2))
+`}
+  }]
+}
+];
+
+// ===================== APP STATE =====================
+let progress = {};          // lessonId -> true
+let memoryOnly = false;
+const STORAGE_KEY = "bogen-python-course-progress";
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) progress = JSON.parse(raw);
+  }catch(e){ memoryOnly = true; }
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+  catch(e){ memoryOnly = true; }
+}
+
+const allLessons = [];
+COURSE.forEach(m => m.lessons.forEach(l => allLessons.push({mod:m, les:l})));
+
+function pctDone(){
+  const done = allLessons.filter(x => progress[x.les.id]).length;
+  return Math.round(100 * done / allLessons.length);
+}
+function modDone(m){ return m.lessons.filter(l => progress[l.id]).length; }
+
+// ===================== SIDEBAR =====================
+function renderSidebar(activeId){
+  const nav = document.getElementById("sbNav");
+  let html = `<button class="sb-home ${activeId==='home'?'active':''}" onclick="showHome()">⌂ &nbsp;Dashboard</button>`;
+  let curYear = 0;
+  COURSE.forEach(m => {
+    if(m.year !== curYear){ curYear = m.year; html += `<div class="sb-year">Year ${curYear===1?'One — Foundations & Data':'Two — AI & Production'}</div>`; }
+    const d = modDone(m), t = m.lessons.length;
+    html += `<button class="sb-mod ${activeId===m.id?'active':''} ${d===t?'complete':''}" onclick="showModule('${m.id}')">
+      <span class="mnum">${m.num}</span> ${m.title} <span class="done-ct">${d}/${t}</span></button>`;
+  });
+  nav.innerHTML = html;
+  const pct = pctDone();
+  document.getElementById("progPct").textContent = pct + "%";
+  document.getElementById("progBar").style.width = pct + "%";
+}
+
+function setTop(crumb, title){
+  document.getElementById("crumb").textContent = crumb;
+  document.getElementById("topTitle").textContent = title || "";
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo(0,0);
+}
+
+// ===================== DASHBOARD =====================
+function showHome(){
+  renderSidebar("home");
+  setTop("DASHBOARD","");
+  const done = allLessons.filter(x=>progress[x.les.id]).length;
+  const next = allLessons.find(x=>!progress[x.les.id]);
+  let cards = COURSE.map(m=>{
+    const d = modDone(m), t = m.lessons.length;
+    return `<div class="mod-card">
+      <div class="mc-top"><span class="mc-num">MODULE ${m.num}</span><span class="mc-yr">YEAR ${m.year}</span></div>
+      <h3>${m.title}</h3><p>${m.blurb}</p>
+      <div class="mc-foot"><span class="mc-prog">${d}/${t} lessons</span>
+      <button class="btn ghost" onclick="showModule('${m.id}')">${d===0?'START':d===t?'REVIEW':'CONTINUE'}</button></div></div>`;
+  }).join("");
+  document.getElementById("content").innerHTML = `
+  <div class="hero-card">
+    <div class="eyebrow">Bogen.ai Academy — Interactive Edition</div>
+    <h1>Python for Real Estate <strong>Professionals</strong></h1>
+    <p>A two-year, eight-module path from first line of code to deployed AI products — with live Python running right here in your browser. Every exercise uses real estate data, because skills should pay for themselves while you learn them.</p>
+    <div class="stat-row">
+      <div class="s"><div class="n">${done}</div><div class="l">Lessons Done</div></div>
+      <div class="s"><div class="n">${allLessons.length}</div><div class="l">Total Lessons</div></div>
+      <div class="s"><div class="n">8</div><div class="l">Module Builds</div></div>
+      <div class="s"><div class="n">${pctDone()}%</div><div class="l">Complete</div></div>
+    </div>
+    <div style="margin-top:28px">${next?`<button class="btn" onclick="showLesson('${next.les.id}')">${done===0?'BEGIN LESSON ONE +':'CONTINUE WHERE YOU LEFT OFF +'}</button>`:`<span style="color:#8fd9a8;font-weight:600;letter-spacing:.1em">COURSE COMPLETE — GO SHIP SOMETHING</span>`}</div>
+  </div>
+  ${memoryOnly?'<p style="font-size:12px;color:#999;margin-bottom:16px">Note: progress is tracked for this session only in this environment.</p>':''}
+  <div class="mod-grid">${cards}</div>`;
+}
+
+// ===================== MODULE VIEW =====================
+function showModule(mid){
+  const m = COURSE.find(x=>x.id===mid);
+  renderSidebar(mid);
+  setTop(`YEAR ${m.year} · MODULE ${m.num}`, m.title);
+  const rows = m.lessons.map((l,i)=>`
+    <div class="lesson-row ${progress[l.id]?'done':''}" onclick="showLesson('${l.id}')">
+      <span class="ln">${m.num}.${i+1}</span><span class="lt">${l.title}</span>
+      <span class="ld">${l.dur}</span><span class="chk">${progress[l.id]?'✓':''}</span>
+    </div>`).join("");
+  document.getElementById("content").innerHTML = `
+    <div class="lesson-head">
+      <div class="lh-eyebrow">Year ${m.year} · Module ${m.num}</div>
+      <h2>${m.title}</h2>
+      <p style="margin-top:12px;max-width:680px">${m.blurb}</p>
+    </div>
+    <div class="lesson-list">${rows}</div>
+    <div class="capstone-band"><span class="tag">When You Finish This Module</span>
+      <h4>${m.capstone.t}</h4><p>${m.capstone.d}</p></div>`;
+}
+
+// ===================== LESSON VIEW =====================
+let currentLesson = null;
+function showLesson(lid){
+  const idx = allLessons.findIndex(x=>x.les.id===lid);
+  const {mod:m, les:l} = allLessons[idx];
+  currentLesson = lid;
+  renderSidebar(m.id);
+  setTop(`MODULE ${m.num} · ${m.title.toUpperCase()}`, l.title);
+  const prev = allLessons[idx-1], next = allLessons[idx+1];
+  const pandasNote = l.ex.pandas ? `<span class="pyodide-note">first run loads pandas (~20s)</span>` : `<span class="pyodide-note">runs real Python in your browser</span>`;
+  document.getElementById("content").innerHTML = `
+    <div class="lesson-head">
+      <div class="lh-eyebrow">Lesson ${m.num}.${m.lessons.indexOf(l)+1} · ${l.dur}</div>
+      <h2>${l.title}</h2>
+    </div>
+    <div class="lesson-body">${l.body}
+      <div class="exercise">
+        <div class="ex-head"><span class="tag">Exercise</span><span class="t">Your turn — write it, run it</span></div>
+        <div class="ex-body">
+          <p>${l.ex.prompt}</p>
+          <textarea class="editor" id="editor" spellcheck="false">${escapeHtml(l.ex.starter)}</textarea>
+          <div class="ex-actions">
+            <button class="btn" id="runBtn" onclick="runCode(${!!l.ex.pandas})">▶ RUN CODE</button>
+            <button class="btn ghost" onclick="resetCode()">RESET</button>
+            ${pandasNote}
+          </div>
+          <pre class="runout" id="runout"></pre>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-foot">
+      <button class="complete-btn ${progress[lid]?'done':''}" id="doneBtn" onclick="toggleDone('${lid}')">${progress[lid]?'✓ COMPLETED':'MARK COMPLETE'}</button>
+      <div class="navbtns">
+        ${prev?`<button class="btn navy" onclick="showLesson('${prev.les.id}')">← PREV</button>`:''}
+        ${next?`<button class="btn" onclick="showLesson('${next.les.id}')">NEXT →</button>`:`<button class="btn" onclick="showHome()">FINISH ✓</button>`}
+      </div>
+    </div>`;
+  window._starter = l.ex.starter;
+}
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function resetCode(){ document.getElementById("editor").value = window._starter; }
+
+function toggleDone(lid){
+  progress[lid] = !progress[lid];
+  if(!progress[lid]) delete progress[lid];
+  saveProgress();
+  const b = document.getElementById("doneBtn");
+  b.classList.toggle("done", !!progress[lid]);
+  b.textContent = progress[lid] ? "✓ COMPLETED" : "MARK COMPLETE";
+  renderSidebar(allLessons.find(x=>x.les.id===lid).mod.id);
+}
+
+// ===================== PYTHON RUNNER (Pyodide) =====================
+let pyodideReady = null;
+const PY_VERSIONS = ["0.28.3", "0.27.2", "0.26.4"];
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = ()=>rej(new Error("load failed"));
+    document.head.appendChild(s);
+  });
+}
+function ensurePyodide(){
+  if(!pyodideReady){
+    pyodideReady = (async ()=>{
+      let lastErr = null;
+      for(const v of PY_VERSIONS){
+        try{
+          await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pyodide/${v}/pyodide.min.js`);
+          return await loadPyodide({indexURL:`https://cdnjs.cloudflare.com/ajax/libs/pyodide/${v}/`});
+        }catch(e){ lastErr = e; }
+      }
+      pyodideReady = null;
+      throw new Error("Could not load the Python runtime. Check your connection and try again.");
+    })();
+  }
+  return pyodideReady;
+}
+
+async function runCode(needPandas){
+  const out = document.getElementById("runout");
+  const btn = document.getElementById("runBtn");
+  out.classList.add("show"); out.classList.remove("err");
+  out.textContent = "Loading Python runtime…";
+  btn.disabled = true;
+  try{
+    const py = await ensurePyodide();
+    if(needPandas){
+      out.textContent = "Loading pandas (first time takes ~20s)…";
+      await py.loadPackage("pandas");
+    }
+    out.textContent = "Running…";
+    const code = document.getElementById("editor").value;
+    py.setStdout({batched: t => { out.dataset.buf = (out.dataset.buf||"") + t + "\n"; }});
+    out.dataset.buf = "";
+    await py.runPythonAsync(code);
+    const buf = out.dataset.buf || "";
+    out.textContent = buf.trim() ? buf : "(ran successfully — no output. Add a print() to see results.)";
+  }catch(e){
+    out.classList.add("err");
+    const msg = String(e.message || e);
+    if(/wasm|DataClone|postMessage|instantiat/i.test(msg)){
+      out.textContent = "⚠ The Python engine can't start in this window.\n\nFIX (30 seconds): open this page in Chrome or Safari (it works on the live GitHub Pages URL). Everything runs there, including pandas.";
+      pyodideReady = null;
+    } else {
+      const lines = msg.split("\n").filter(x=>x.trim());
+      out.textContent = "⚠ " + lines.slice(-3).join("\n") + "\n\nTip: read the last line first — it names the error. (Lesson 2.4)";
+    }
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+// ===================== BOOT =====================
+document.getElementById("menuBtn").addEventListener("click", ()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+});
+loadProgress();
+showHome();
+</script>
+</body>
+</html>
