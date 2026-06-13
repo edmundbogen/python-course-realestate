@@ -1449,8 +1449,8 @@ function ensurePyodide(){
       let lastErr = null;
       for(const v of PY_VERSIONS){
         try{
-          await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pyodide/${v}/pyodide.min.js`);
-          return await loadPyodide({indexURL:`https://cdnjs.cloudflare.com/ajax/libs/pyodide/${v}/`});
+          await loadScript(`https://cdn.jsdelivr.net/pyodide/v${v}/full/pyodide.js`);
+          return await loadPyodide({indexURL:`https://cdn.jsdelivr.net/pyodide/v${v}/full/`});
         }catch(e){ lastErr = e; }
       }
       pyodideReady = null;
